@@ -17,6 +17,8 @@ import type {
   SaveBeneficiariesRequest,
   SaveBeneficiariesResult,
   SetPeriodRequest,
+  TrainingActionDetails,
+  UpdateTrainingActionRequest,
   SetPricingRequest,
   TrainingAction,
   TrainingActionDetail,
@@ -62,6 +64,23 @@ export class TrainingActions {
    */
   async create(body: CreateTrainingActionRequest, options?: RequestOptions): Promise<TrainingActionRecord> {
     const res = await this.#client.request<DataEnvelope<TrainingActionRecord>>('POST', '/v1/training-actions', {
+      body,
+      options,
+    });
+    return res.data;
+  }
+
+  /**
+   * Rename the action (`{ title, description? }`), for instance so that it follows
+   * the organization's naming convention. An absent description is unchanged, an
+   * empty one is cleared.
+   */
+  async update(
+    actionId: string,
+    body: UpdateTrainingActionRequest,
+    options?: RequestOptions
+  ): Promise<TrainingActionDetails> {
+    const res = await this.#client.request<DataEnvelope<TrainingActionDetails>>('PATCH', this.#actionPath(actionId), {
       body,
       options,
     });

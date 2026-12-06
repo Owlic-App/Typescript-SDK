@@ -608,6 +608,19 @@ describe('Owlic client — training program writes', () => {
 });
 
 describe('Owlic client — training action writes', () => {
+  it('should PATCH the title and description of a training action, so that it follows the organization’s naming convention', async () => {
+    const details = { id: 'ta_1', title: 'Milan Presse / Gutenberg : blocs sur mesure', description: null };
+    const { client, fetchMock } = createClient([jsonResponse(200, { data: details })]);
+
+    const result = await client.trainingActions.update('ta_1', { title: 'Milan Presse / Gutenberg : blocs sur mesure', description: '' });
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('https://api.owlic.fr/v1/training-actions/ta_1');
+    expect(init.method).toBe('PATCH');
+    expect(JSON.parse(init.body as string)).toEqual({ title: 'Milan Presse / Gutenberg : blocs sur mesure', description: '' });
+    expect(result).toEqual(details);
+  });
+
   it('should POST the period of a training action whose session dates are not known yet', async () => {
     const period = { startDate: '2027-01-01T00:00:00.000Z', endDate: '2027-06-30T00:00:00.000Z' };
     const { client, fetchMock } = createClient([jsonResponse(200, { data: period })]);
@@ -760,6 +773,7 @@ describe('Owlic client — contract conformance', () => {
     await client.trainingActions.list();
     await client.trainingActions.get(ID);
     await client.trainingActions.create({ title: 'T', requiresQualiopiCompliance: false });
+    await client.trainingActions.update(ID, { title: 'T2' });
     await client.trainingActions.saveNeedsAnalysis(ID, {
       interestedProgram: 'P',
       trainingObjectives: ['O'],

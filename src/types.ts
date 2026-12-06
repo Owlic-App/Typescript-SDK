@@ -99,6 +99,8 @@ export type TimeSlot = z.infer<typeof contract.TimeSlotSchema>;
 export type SessionInput = z.infer<typeof contract.SessionInputSchema>;
 export type PlanSessionsRequest = z.infer<typeof contract.PlanSessionsRequestSchema>;
 export type PlanSessionsResult = z.infer<typeof contract.PlanSessionsResultSchema>;
+export type UpdateTrainingActionRequest = z.infer<typeof contract.UpdateTrainingActionRequestSchema>;
+export type TrainingActionDetails = z.infer<typeof contract.TrainingActionDetailsSchema>;
 export type SetPeriodRequest = z.infer<typeof contract.SetPeriodRequestSchema>;
 export type TrainingActionPeriod = z.infer<typeof contract.TrainingActionPeriodSchema>;
 

@@ -104,6 +104,8 @@ export type {
   PlanSessionsRequest,
   PlanSessionsResult,
   SetPeriodRequest,
+  UpdateTrainingActionRequest,
+  TrainingActionDetails,
   TrainingActionPeriod,
   TrainerInput,
   InviteTrainersRequest,
