@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@owlic/api-contract": "*",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "tsup": "^8.5.1",
     "typescript": "^5"
   }
